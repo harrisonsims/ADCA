@@ -48,7 +48,7 @@ If you use these datasets, please cite the paper and this repository.
   title   = {ADCA Image Datasets: Low-, Prompted-, and Forced-Creativity (3×100 images)},
   author  = {Sims, Harrison and Ganberg, Gabriel and McCormack, Robert and Volkova, Svitlana},
   year    = {2025},
-  url     = {https://github.com/<user>/<repo>}
+  url     = {https://github.com/<harrisonsims>/<ADCA_Datasets>}
 }
 ```
 
