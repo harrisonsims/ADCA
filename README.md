@@ -1,36 +1,45 @@
-# ADCA Image Datasets
+# ADCA: Artifact-Based Dataset Creativity Assessment
 
-Companion datasets for the NeurIPS 2025 workshop paper:
+Companion repository for the NeurIPS 2025 workshop paper:
 
 > Harrison Sims, Gabriel Ganberg, Robert McCormack, Svitlana Volkova.  
 > **ADCA: Artifact-Based Dataset Creativity Assessment.**  
 > NeurIPS 2025 Workshop on Evaluating the Evolving LLM Lifecycle.
 
-This repository hosts three 100-image datasets of pickup trucks in natural environments, generated to evaluate the ADCA creativity metrics:
-- **Low-Creativity** (100 images)
-- **Prompted-Creativity** (100 images)
-- **Forced-Creativity** (100 images)
+This repository contains two directories:
+- **`\src`:** contains all of the relevant code for running image dataset generation and creativity evaluation
+- **`\data`:** contains three 100-image datasets (low-, forced- and prompted-creativity) which were used to evaluate the ADCA creativity metrics
 
-Each dataset includes a `prompts.csv` which lists the image generation prompts for each image in the dataset.
+Each directory has a seperate README file which explains the contents in more detail.
 
+## Overview
 
-## Generation
+The purpose of this project is twofold: to generate image-caption datasets and to present a pipeline for dataset creatiuvity evaluation.
 
-All images were generated at **900×900** resolution using **Kandinsky 2.2** with:
-- negative prompt: `"low quality, bad quality"`
-- prior guidance scale: `2`
-- manual screening for prompt adherence and basic realism
+## Creativity Operationalization
+The difference between images in a single dataset. Operationalized as three seperate measures:
 
-See the paper for full details on generation and evaluation methodology.
+### Attribute Novelty:
+The difference between attributes of the same classification within a single dataset.
 
-## Intended use
+### Recombination Novelty:
+The frequency of unique combinations of artifacts from different classifications.
 
-- Benchmarking dataset-level creativity/diversity metrics (e.g., ADCA).  
-- Comparative evaluation across constrained, prompted, and combinatorial diversity regimes.
+### Feature Addition:
+The frequency with which extra features are added to images and their uniqueness.
+
+## Set-Up Workflow
+
+1. Install hatch.
+
+2. Run `hatch shell`.
+
+3. Download all of the necessary models from `model_download.py`.
+
 
 ## Suggested citation
 
-If you use these datasets, please cite the paper and this repository.
+If you use content from this repository, please cite the paper and this repository.
 
 **BibTeX (paper):**
 ```bibtex
@@ -45,15 +54,14 @@ If you use these datasets, please cite the paper and this repository.
 **BibTeX (repository):**
 ```bibtex
 @dataset{adca_datasets_2025,
-  title   = {ADCA Image Datasets: Low-, Prompted-, and Forced-Creativity (3×100 images)},
+  title   = {ADCA Resources: Evaluation Pipeline, Image Generation Pipeline, and Image Datasets},
   author  = {Sims, Harrison and Ganberg, Gabriel and McCormack, Robert and Volkova, Svitlana},
   year    = {2025},
-  url     = {https://github.com/<harrisonsims>/<ADCA_Datasets>}
+  url     = {https://github.com/<harrisonsims>/<ADCA_Resources>}
 }
 ```
 
+## License
 
-## Acknowledgements
-
-- Kandinsky 2.2 — image generation
-- TinyLlama-1.1B — context prompt generation in low/prompted creativity datasetss
+The software code in this repository is licensed under the MIT License (see LICENSE).
+The datasets in the `data/` directory are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0) (see LICENSE-DATA).

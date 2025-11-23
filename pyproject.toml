@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ADCA"
+version = "0.2.0"
+description = 'Artifact-Based Dataset Creativity Assessment'
+readme = "README.md"
+license = "MIT"
+authors = [
+  { name = "Harrison Sims", email = "harsims@umich.edu" },
+  { name = "Gabriel Ganberg", email = "gganberg@aptima.com" },
+  { name = "Robert McCormack", email = "rmccormack@aptima.com" },
+  { name = "Svitlana Volkova", email = "svolkova@aptima.com" } 
+]
+dependencies = [
+  "accelerate",
+  "bert_score",
+  "certifi",
+  "diffusers",
+  "huggingface_hub",
+  "pathlib",
+  "pillow",
+  "scikit-learn",
+  "sentencepiece",
+  "spacy",
+  "torch",
+  "transformers"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evaluation"]
+
+
+# Formatting and Linting
+[tool.ruff.lint]
+ignore = ["E501"] # Never enforce `E501` (line length violations).
+select = [
+  "E", # Enable pycodestyle(Error)
+  "F", # Enable Pyflakes
+  "I", # Enable isort
+  "S", # Enable flake8-bandit
+  "B", # Enable flake8-bugbear
+]
+
