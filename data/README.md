@@ -7,16 +7,16 @@ Companion datasets for the NeurIPS 2025 workshop paper:
 > NeurIPS 2025 Workshop on Evaluating the Evolving LLM Lifecycle.
 
 This folder contains three 100-image datasets of pickup trucks in natural environments, generated to evaluate the ADCA creativity metrics:
-- **Low-Creativity** (100 images)
-- **Prompted-Creativity** (100 images)
-- **Forced-Creativity** (100 images)
+- **Low-Creativity**
+- **Prompted-Creativity**
+- **Forced-Creativity**
 
-Each dataset includes a `prompts.csv` which lists the image generation prompts for each image in the dataset.
+Each dataset includes a `prompts.csv` which lists the image generation prompt for each image in the dataset.
 
 
 ## Generation
 
-All images were generated at **900×900** resolution using **Kandinsky 2.2** with:
+All images were generated at 900×900 resolution using Kandinsky 2.2 with:
 - negative prompt: `"low quality, bad quality"`
 - prior guidance scale: `2`
 - manual screening for prompt adherence and basic realism
@@ -44,11 +44,11 @@ If you use these datasets, please cite the paper and this repository.
 
 **BibTeX (repository):**
 ```bibtex
-@dataset{adca_datasets_2025,
-  title   = {ADCA Resources: Evaluation Pipeline, Image Generation Pipeline, and Image Datasets},
+@misc{adca_repo_2025,
   author  = {Sims, Harrison and Ganberg, Gabriel and McCormack, Robert and Volkova, Svitlana},
+  title   = {ADCA: Artifact-Based Dataset Creativity Assessment},
   year    = {2025},
-  url     = {https://github.com/<harrisonsims>/<ADCA_Resources>}
+  howpublished     = {\url{https://github.com/harrisonsims/ADCA}}
 }
 ```
 
@@ -59,4 +59,4 @@ If you use these datasets, please cite the paper and this repository.
 
 ## License
 
-This project is licensed under the MIT License — see the LICENSE file for details.
+This project is licensed under the CC BY 4.0 License — see the LICENSE-DATA file for details.

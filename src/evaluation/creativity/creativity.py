@@ -369,6 +369,7 @@ for _i in range(100):
 #Run the above analyses with the bootstrapped sets of indicies and write the results to a CSV.
 #This will need to be manually edited for running every analysis
 
+#Example: Attribute Novelty
 
 with open("attribute_novelty_landform.csv", "a", newline = '') as file:
     writer = csv.writer(file)
@@ -381,15 +382,3 @@ with open("attribute_novelty_landform.csv", "a", newline = '') as file:
         dataList = [lc_boot, pc_boot, fc_boot]
 
         writer.writerow(attributeNoveltyScorer(dataList))
-
-# with open("recombination_novelty.csv", "a", newline = '') as file:
-#     writer = csv.writer(file)
-
-#     for k in range(100):
-#         fc_boot = [fc_dict[i] for i in fc_boot_ind[k]]
-#         pc_boot = [pc_dict[i] for i in pc_boot_ind[k]]
-#         lc_boot = [lc_dict[i] for i in lc_boot_ind[k]]
-
-#         dataList = [lc_boot, pc_boot, fc_boot]
-
-#         writer.writerow([recombinationNoveltyScorer(lc_boot), recombinationNoveltyScorer(pc_boot), recombinationNoveltyScorer(fc_boot)])

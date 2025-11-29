@@ -6,7 +6,7 @@ Companion code for the NeurIPS 2025 workshop paper:
 > **ADCA: Artifact-Based Dataset Creativity Assessment.**  
 > NeurIPS 2025 Workshop on Evaluating the Evolving LLM Lifecycle.
 
-This folder contains code for two seperate workflows.
+This folder contains code for two seperate workflows:
 - **`image_generation`:** for the generation of 100-image datasets based on generated prompts
 - **`evaluation`:** for the creativity evaluation of image datasets
 
@@ -34,7 +34,7 @@ This folder contains code for two seperate workflows.
 
 ## Intended use
 
-- Dataset Generation: Producing synthetic image datasets (low-creativity, prompted-creativity, and forced-creativity conditions) using Kandinsky 2.2 and LLM-based prompt construction
+- Dataset Generation: Producing synthetic image datasets (e.g., low-creativity, prompted-creativity, and forced-creativity) using Kandinsky 2.2 and LLM-based prompt construction
 - Dataset Creativity Evaluation: Artifact extraction, embedding computation, and calculation of the three ADCA metrics (attribute novelty, recombination novelty, and feature addition)
 
 ## Suggested citation
@@ -53,22 +53,22 @@ If you use this code, please cite the paper and this repository.
 
 **BibTeX (repository):**
 ```bibtex
-@dataset{adca_datasets_2025,
-  title   = {ADCA Resources: Evaluation Pipeline, Image Generation Pipeline, and Image Datasets},
+@misc{adca_repo_2025,
   author  = {Sims, Harrison and Ganberg, Gabriel and McCormack, Robert and Volkova, Svitlana},
+  title   = {ADCA: Artifact-Based Dataset Creativity Assessment},
   year    = {2025},
-  url     = {https://github.com/<harrisonsims>/<ADCA_Resources>}
+  howpublished     = {\url{https://github.com/harrisonsims/ADCA}}
 }
 ```
 
 ## Acknowledgements
 
 - blip2caption — image caption generation
-- blip2qa — image question answering for season attribution
+- blip2qa — image question answering for specific artifact identification
 - facebook_blip (MNLI) — artifact category classification via natural language inference
 - laion_clip — semantic embedding of artifact text
 - spaCy — noun phrase extraction for artifact identification
 
 ## License
 
-This project is licensed under the CC BY 4.0 License — see the LICENSE-DATA file for details.
+This project is licensed under the MIT license — see the LICENSE file for details.

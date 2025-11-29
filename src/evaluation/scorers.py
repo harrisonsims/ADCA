@@ -145,8 +145,6 @@ class clip:
         Calculate the cosine similarity for two inputted embeddings.
     topk()
         Calculate the top k best labels for an image based on a set of candidate labels.
-    visualize_embeddings()
-        Visualize embeddings in a reduced-dimesnion embedding space.
     '''
 
     def __init__(self, model_path: str = "models/laion_clip"):
@@ -234,57 +232,6 @@ class clip:
 
         return top_artifacts
 
-    def visualize_embeddings(self, image_paths):
-
-        '''
-        image_paths much be formatted as a dictionary with labels and lists of image paths corresponding to those labels:
-        {
-            "label_1": ["path/to/image1.jpg", "path/to/image2.jpg", ...],
-            "label_2": ["path/to/image3.jpg", "path/to/image4.jpg", ...],
-            ...
-        }
-        '''
-
-        embeddings = []
-        labels = []
-
-        #Get the embeddings for each image
-        for label, paths in image_paths.items():
-            for path in paths:
-                emb = self.get_image_embeddings(path)
-                embeddings.append(emb.squeeze(0))
-                labels.append(label)
-        
-        #Rearrange the embeddings for each image
-        embeddings_tensor = torch.stack(embeddings)
-        arr = embeddings_tensor.numpy()
-        n_samples = arr.shape[0]
-
-        #Determine TSNE perplexity
-        perplexity = min(30, max(2, n_samples // 3))
-
-        #run TSNE
-        tsne = TSNE(n_components = 2, perplexity = perplexity, random_state = 7)
-        arr2d = tsne.fit_transform(arr)
-
-        #Initialize the plot, sort labels, and assign colors consistently
-        plt.figure(figsize = (8,6))
-        unique_labels = sorted(set(labels))
-        colors = plt.cm.get_cmap("tab10", len(unique_labels))
-
-        #Plot each dimension-reduced embedding on a scatterplot doing one unique label at a time
-        for i, label in enumerate(unique_labels):
-            idx = [j for j, lab in enumerate(labels) if lab == label] 
-            plt.scatter(arr2d[idx, 0], arr2d[idx, 1], label = label, alpha = .6, color = colors(i))
-        
-        #Generate the plot labels, title, and legend
-        plt.title("Comparison of Real and Generated Image Embeddings")
-        plt.xlabel("t-SNE Dimension 1")
-        plt.ylabel("t-SNE Dimension 2")
-        plt.legend()
-        plt.grid(True)
-        plt.tight_layout()
-        plt.show()
     
 class spacyConverter:
 

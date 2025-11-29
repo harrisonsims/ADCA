@@ -14,7 +14,7 @@ Each directory has a seperate README file which explains the contents in more de
 
 ## Overview
 
-The purpose of this project is twofold: to generate image-caption datasets and to present a pipeline for dataset creatiuvity evaluation.
+The purpose of this project is twofold: to generate image-caption datasets and to present a pipeline for dataset creativity evaluation.
 
 ## Creativity Operationalization
 The difference between images in a single dataset. Operationalized as three seperate measures:
@@ -53,15 +53,15 @@ If you use content from this repository, please cite the paper and this reposito
 
 **BibTeX (repository):**
 ```bibtex
-@dataset{adca_datasets_2025,
-  title   = {ADCA Resources: Evaluation Pipeline, Image Generation Pipeline, and Image Datasets},
+@misc{adca_repo_2025,
   author  = {Sims, Harrison and Ganberg, Gabriel and McCormack, Robert and Volkova, Svitlana},
+  title   = {ADCA: Artifact-Based Dataset Creativity Assessment},
   year    = {2025},
-  url     = {https://github.com/<harrisonsims>/<ADCA_Resources>}
+  howpublished     = {\url{https://github.com/harrisonsims/ADCA}}
 }
 ```
 
 ## License
 
-The software code in this repository is licensed under the MIT License (see LICENSE).
+The code in this repository is licensed under the MIT License (see LICENSE).
 The datasets in the `data/` directory are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0) (see LICENSE-DATA).

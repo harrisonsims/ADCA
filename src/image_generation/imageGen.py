@@ -41,7 +41,7 @@ for k in range(len(promptedCreativityCaptionList)):
     image = image_generator(caption, pipe)
 
     #Save the image to a defined folder
-    filename = f"src/evaluation/highCreativityImages/PC_image_{k}.png"
+    filename = f"src/evaluation/promptedCreativityImages/PC_image_{k}.png"
     image.save(filename)
 
     print(k)
